@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: monitoring-backend
+
+info:
+  app:
+    name: Monitoring Demo Backend
+    description: Spring Boot Actuator + Micrometer Prometheus Monitoring Lab
+    version: 1.0.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus, health, info
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
